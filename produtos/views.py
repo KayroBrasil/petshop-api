@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from rest_framework import status, viewsets
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view
 from rest_framework.response import Response
 from .models import Produto
 from .serializers import ProdutoSerializer
@@ -61,3 +61,18 @@ class ProdutoViewSet(viewsets.ModelViewSet):
 
         serializer = self.get_serializer(produto)
         return Response(serializer.data, status=status.HTTP_200_OK)
+
+@api_view(["GET"])
+def resumo_produtos(request):
+    total = Produto.objects.count()
+    ativos = Produto.objects.filter(ativo=True).count()
+    inativos = Produto.objects.filter(ativo=False).count()
+
+    return Response(
+        {
+            "total_produtos": total,
+            "produtos_ativos": ativos,
+            "produtos_inativos": inativos,
+        },
+        status=status.HTTP_200_OK,
+    )    
