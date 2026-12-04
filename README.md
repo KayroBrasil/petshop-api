@@ -24,6 +24,7 @@ python -m venv venv
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
+```
 
 ## Endpoints da API
 
@@ -38,3 +39,141 @@ python manage.py runserver
 | `POST` | `/api/produtos/{id}/vender/` | Baixa o estoque do produto (`409` se insuficiente) | `200 OK` |
 | `GET` | `/api/produtos/resumo/` | Mostra contagem total, ativos e inativos (`@api_view`) | `200 OK` |
 
+## Exemplos de Requisição e Resposta
+
+### `POST /api/produtos/` (201 Created)
+**Requisição:**
+```json
+{
+  "nome": "Racao Golden 15kg",
+  "categoria": "racao",
+  "preco": "179.90",
+  "estoque": 10,
+  "ativo": true
+}
+```
+**Resposta:**
+```json
+{
+  "id": 1,
+  "nome": "Racao Golden 15kg",
+  "categoria": "racao",
+  "preco": "179.90",
+  "estoque": 10,
+  "ativo": true,
+  "criado_em": "2026-12-03T22:30:00-03:00"
+}
+```
+
+### `GET /api/produtos/` (200 OK)
+**Resposta:**
+```json
+[
+  {
+    "id": 1,
+    "nome": "Racao Golden 15kg",
+    "categoria": "racao",
+    "preco": "179.90",
+    "estoque": 10,
+    "ativo": true,
+    "criado_em": "2026-12-03T22:30:00-03:00"
+  }
+]
+```
+
+### `GET /api/produtos/1/` (200 OK)
+**Resposta:**
+```json
+{
+  "id": 1,
+  "nome": "Racao Golden 15kg",
+  "categoria": "racao",
+  "preco": "179.90",
+  "estoque": 10,
+  "ativo": true,
+  "criado_em": "2026-12-03T22:30:00-03:00"
+}
+```
+
+### `PUT /api/produtos/1/` (200 OK)
+**Requisição:**
+```json
+{
+  "nome": "Racao Golden Especial 15kg",
+  "categoria": "racao",
+  "preco": "189.90",
+  "estoque": 8,
+  "ativo": true
+}
+```
+**Resposta:**
+```json
+{
+  "id": 1,
+  "nome": "Racao Golden Especial 15kg",
+  "categoria": "racao",
+  "preco": "189.90",
+  "estoque": 8,
+  "ativo": true,
+  "criado_em": "2026-12-03T22:30:00-03:00"
+}
+```
+
+### `PATCH /api/produtos/1/` (200 OK)
+**Requisição:**
+```json
+{
+  "preco": "169.90"
+}
+```
+**Resposta:**
+```json
+{
+  "id": 1,
+  "nome": "Racao Golden Especial 15kg",
+  "categoria": "racao",
+  "preco": "169.90",
+  "estoque": 8,
+  "ativo": true,
+  "criado_em": "2026-12-03T22:30:00-03:00"
+}
+```
+
+### `POST /api/produtos/1/vender/` (200 OK / 409 Conflict)
+**Requisição:**
+```json
+{
+  "quantidade": 2
+}
+```
+**Resposta:**
+```json
+{
+  "id": 1,
+  "nome": "Racao Golden Especial 15kg",
+  "categoria": "racao",
+  "preco": "169.90",
+  "estoque": 6,
+  "ativo": true,
+  "criado_em": "2026-12-03T22:30:00-03:00"
+}
+```
+**Resposta de estoque insuficiente (409 Conflict):**
+```json
+{
+  "erro": "Estoque insuficiente para esta venda."
+}
+```
+
+### `GET /api/produtos/resumo/` (200 OK)
+**Resposta:**
+```json
+{
+  "total_produtos": 1,
+  "produtos_ativos": 1,
+  "produtos_inativos": 0
+}
+```
+
+### `DELETE /api/produtos/1/` (204 No Content)
+**Resposta:** corpo vazio com status 204.
