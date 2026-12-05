@@ -12,7 +12,7 @@ Esta API REST foi construída em Django e Django REST Framework para controlar o
 ## Como instalar e rodar
 
 ```bash
-git clone [https://github.com/SEU-USUARIO/petshop-api.git](https://github.com/SEU-USUARIO/petshop-api.git)
+git clone https://github.com/KayroBrasil/petshop-api.git
 cd petshop-api
 
 python -m venv venv
@@ -61,9 +61,11 @@ python manage.py runserver
   "preco": "179.90",
   "estoque": 10,
   "ativo": true,
-  "criado_em": "2026-12-03T22:30:00-03:00"
+  "criado_em": "2026-12-04T22:39:35.664261-03:00"
 }
 ```
+**Print:**
+<img width="1360" height="492" alt="image" src="https://github.com/user-attachments/assets/40db02a0-498a-4666-93cb-955750406f7c" />
 
 ### `GET /api/produtos/` (200 OK)
 **Resposta:**
@@ -76,10 +78,12 @@ python manage.py runserver
     "preco": "179.90",
     "estoque": 10,
     "ativo": true,
-    "criado_em": "2026-12-03T22:30:00-03:00"
+    "criado_em": "2026-12-04T22:39:35.664261-03:00"
   }
 ]
 ```
+**Print:**
+<img width="1362" height="492" alt="image" src="https://github.com/user-attachments/assets/25da26c0-9003-4547-81d3-a1beed20676d" />
 
 ### `GET /api/produtos/1/` (200 OK)
 **Resposta:**
@@ -91,9 +95,11 @@ python manage.py runserver
   "preco": "179.90",
   "estoque": 10,
   "ativo": true,
-  "criado_em": "2026-12-03T22:30:00-03:00"
+  "criado_em": "2026-12-04T22:39:35.664261-03:00"
 }
 ```
+**Print:**
+<img width="1363" height="496" alt="image" src="https://github.com/user-attachments/assets/976f8b59-7bc7-460b-82a3-d5cf6fc101e3" />
 
 ### `PUT /api/produtos/1/` (200 OK)
 **Requisição:**
@@ -115,9 +121,11 @@ python manage.py runserver
   "preco": "189.90",
   "estoque": 8,
   "ativo": true,
-  "criado_em": "2026-12-03T22:30:00-03:00"
+  "criado_em": "2026-12-04T22:39:35.664261-03:00"
 }
 ```
+**Print:**
+<img width="1361" height="492" alt="image" src="https://github.com/user-attachments/assets/8fe2baaa-bf0b-4d6a-b82c-623d6f293588" />
 
 ### `PATCH /api/produtos/1/` (200 OK)
 **Requisição:**
@@ -135,9 +143,11 @@ python manage.py runserver
   "preco": "169.90",
   "estoque": 8,
   "ativo": true,
-  "criado_em": "2026-12-03T22:30:00-03:00"
+  "criado_em": "2026-12-04T22:39:35.664261-03:00"
 }
 ```
+**Print:**
+<img width="1365" height="491" alt="image" src="https://github.com/user-attachments/assets/e2668758-2144-4aea-bfca-356c208e46dd" />
 
 ### `POST /api/produtos/1/vender/` (200 OK / 409 Conflict)
 **Requisição:**
@@ -155,15 +165,19 @@ python manage.py runserver
   "preco": "169.90",
   "estoque": 6,
   "ativo": true,
-  "criado_em": "2026-12-03T22:30:00-03:00"
+  "criado_em": "2026-12-04T22:39:35.664261-03:00"
 }
 ```
+**Print:**
+<img width="1362" height="490" alt="image" src="https://github.com/user-attachments/assets/b54d9d11-25f1-4031-8fde-a3ffcae5dce9" />
 **Resposta de estoque insuficiente (409 Conflict):**
 ```json
 {
   "erro": "Estoque insuficiente para esta venda."
 }
 ```
+**Print:**
+<img width="1358" height="492" alt="image" src="https://github.com/user-attachments/assets/4fab0c3b-cb3b-4183-970a-5a69902afb1b" />
 
 ### `GET /api/produtos/resumo/` (200 OK)
 **Resposta:**
@@ -174,6 +188,10 @@ python manage.py runserver
   "produtos_inativos": 0
 }
 ```
+**Print:**
+<img width="1365" height="496" alt="image" src="https://github.com/user-attachments/assets/7c09927a-da5f-4e85-ba50-571e803ff6fa" />
 
 ### `DELETE /api/produtos/1/` (204 No Content)
 **Resposta:** corpo vazio com status 204.
+**Print:**
+<img width="1365" height="491" alt="image" src="https://github.com/user-attachments/assets/6ee17b20-e2a8-4b88-ab31-f4be85f23e4e" />
