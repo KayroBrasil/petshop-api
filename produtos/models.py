@@ -2,18 +2,16 @@ from django.db import models
 
 
 class Fornecedor(models.Model):
-    nome = models.CharField(max_length=120)
-    cnpj = models.CharField(max_length=18, unique=True)
-    email = models.EmailField(max_length=150, unique=True)
-    telefone = models.CharField(max_length=20)
-    ativo = models.BooleanField(default=True)
-    criado_em = models.DateTimeField(auto_now_add=True)
+    razao_social = models.CharField(max_length=150)
+    cnpj = models.CharField(max_length=14, unique=True)
+    telefone = models.CharField(max_length=15)
+    email = models.EmailField()
 
     class Meta:
-        ordering = ["nome"]
+        ordering = ["razao_social"]
 
     def __str__(self):
-        return self.nome
+        return self.razao_social
 
 
 class Produto(models.Model):
@@ -47,17 +45,22 @@ class Produto(models.Model):
 
 class Venda(models.Model):
     FORMAS_PAGAMENTO = [
-        ("pix", "Pix"),
-        ("cartao", "Cartão"),
         ("dinheiro", "Dinheiro"),
+        ("cartao", "Cartão"),
+        ("pix", "Pix"),
     ]
 
-    codigo = models.CharField(max_length=20, unique=True)
+    STATUS_CHOICES = [
+        ("aberta", "Aberta"),
+        ("paga", "Paga"),
+        ("cancelada", "Cancelada"),
+    ]
+
+    data_venda = models.DateTimeField(auto_now_add=True)
     cliente_nome = models.CharField(max_length=120)
-    data_venda = models.DateField()
     forma_pagamento = models.CharField(max_length=20, choices=FORMAS_PAGAMENTO)
     valor_total = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    criado_em = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="aberta")
     produtos = models.ManyToManyField(
         Produto,
         through="ItemVenda",
@@ -65,10 +68,10 @@ class Venda(models.Model):
     )
 
     class Meta:
-        ordering = ["-data_venda", "-id"]
+        ordering = ["-data_venda"]
 
     def __str__(self):
-        return f"Venda {self.codigo} - {self.cliente_nome}"
+        return f"Venda #{self.id} - {self.cliente_nome}"
 
 
 class ItemVenda(models.Model):
@@ -82,19 +85,13 @@ class ItemVenda(models.Model):
         on_delete=models.PROTECT,
         related_name="itens_venda",
     )
-    quantidade = models.IntegerField()
-    preco_unitario = models.DecimalField(max_digits=10, decimal_places=2)
-    desconto = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    observacao = models.CharField(max_length=200, blank=True, default="")
+    quantidade = models.PositiveIntegerField()
+    preco_unitario = models.DecimalField(max_digits=8, decimal_places=2)
+    desconto = models.DecimalField(max_digits=8, decimal_places=2, default=0)
+    subtotal = models.DecimalField(max_digits=10, decimal_places=2)
 
     class Meta:
         ordering = ["id"]
-        constraints = [
-            models.UniqueConstraint(
-                fields=["venda", "produto"],
-                name="unique_produto_por_venda",
-            )
-        ]
 
     def __str__(self):
-        return f"{self.venda.codigo} - {self.produto.nome} ({self.quantidade}x)"
+        return f"Venda #{self.venda_id} - {self.produto.nome} ({self.quantidade}x)"

@@ -5,8 +5,8 @@ from .models import Fornecedor, ItemVenda, Produto, Venda
 class FornecedorSerializer(serializers.ModelSerializer):
     class Meta:
         model = Fornecedor
-        fields = ["id", "nome", "cnpj", "email", "telefone", "ativo", "criado_em"]
-        read_only_fields = ["id", "criado_em"]
+        fields = ["id", "razao_social", "cnpj", "telefone", "email"]
+        read_only_fields = ["id"]
 
 
 class ProdutoSerializer(serializers.ModelSerializer):
@@ -50,14 +50,13 @@ class VendaSerializer(serializers.ModelSerializer):
         model = Venda
         fields = [
             "id",
-            "codigo",
-            "cliente_nome",
             "data_venda",
+            "cliente_nome",
             "forma_pagamento",
             "valor_total",
-            "criado_em",
+            "status",
         ]
-        read_only_fields = ["id", "criado_em"]
+        read_only_fields = ["id", "data_venda"]
 
     def validate_valor_total(self, value):
         if value < 0:
@@ -84,7 +83,7 @@ class ItemVendaSerializer(serializers.ModelSerializer):
             "quantidade",
             "preco_unitario",
             "desconto",
-            "observacao",
+            "subtotal",
         ]
         read_only_fields = ["id"]
 
@@ -101,4 +100,9 @@ class ItemVendaSerializer(serializers.ModelSerializer):
     def validate_desconto(self, value):
         if value < 0:
             raise serializers.ValidationError("O desconto não pode ser negativo.")
+        return value
+
+    def validate_subtotal(self, value):
+        if value < 0:
+            raise serializers.ValidationError("O subtotal não pode ser negativo.")
         return value
