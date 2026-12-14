@@ -11,18 +11,49 @@ Esta API REST foi construída em Django e Django REST Framework para controlar o
 
 ## Como instalar e rodar
 
+1. Clone o repositório:
 ```bash
 git clone https://github.com/KayroBrasil/petshop-api.git
 cd petshop-api
+```
 
+2. Copie o arquivo de variáveis de ambiente e defina suas senhas no `.env`:
+```bash
+cp .env.example .env
+```
+
+3. Suba o MySQL 8.4 no Docker e confirme que o container ficou `healthy`:
+```bash
+docker compose up -d
+docker compose ps
+```
+
+4. Crie e ative o ambiente virtual (`venv`):
+```bash
 python -m venv venv
 # Windows (PowerShell):
 .\venv\Scripts\Activate.ps1
-# Linux/Mac:
+# Linux / macOS:
 # source venv/bin/activate
+```
 
+5. Instale as dependências:
+```bash
 pip install -r requirements.txt
+```
+
+6. Aplique as migrations no MySQL:
+```bash
 python manage.py migrate
+```
+
+7. Crie um superusuário para o painel `/admin/`:
+```bash
+python manage.py createsuperuser
+```
+
+8. Inicie o servidor:
+```bash
 python manage.py runserver
 ```
 
