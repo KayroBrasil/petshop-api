@@ -57,6 +57,62 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
+## Diagrama ER
+
+```mermaid
+erDiagram
+    FORNECEDOR ||--o{ PRODUTO : fornece
+    VENDA ||--o{ ITEM_VENDA : contem
+    PRODUTO ||--o{ ITEM_VENDA : compoe
+
+    FORNECEDOR {
+        int id PK
+        string razao_social
+        string cnpj UK
+        string telefone
+        string email
+    }
+
+    PRODUTO {
+        int id PK
+        string nome
+        string categoria
+        decimal preco
+        int estoque
+        boolean ativo
+        datetime criado_em
+        int fornecedor_id FK
+    }
+
+    VENDA {
+        int id PK
+        datetime data_venda
+        string cliente_nome
+        string forma_pagamento
+        decimal valor_total
+        string status
+    }
+
+    ITEM_VENDA {
+        int id PK
+        int venda_id FK
+        int produto_id FK
+        int quantidade
+        decimal preco_unitario
+        decimal desconto
+        decimal subtotal
+    }
+```
+
+## Entidades, Relacionamentos e `on_delete`
+
+| Entidade | Campos Próprios | Relacionamentos | `on_delete` e Motivo |
+| :--- | :--- | :--- | :--- |
+| **Fornecedor** | `razao_social`, `cnpj` (`unique`), `telefone`, `email` | 1:N com `Produto` (`related_name="produtos"`) | — |
+| **Produto** | `nome`, `categoria`, `preco`, `estoque`, `ativo`, `criado_em` | FK `fornecedor` → `Fornecedor` | `PROTECT` — impede apagar um fornecedor que ainda possui produtos vinculados (devolve `409`). |
+| **Venda** | `data_venda` (auto), `cliente_nome`, `forma_pagamento`, `valor_total`, `status` | N:N com `Produto` via `ItemVenda` (`related_name="vendas"`) | — |
+| **ItemVenda** | `quantidade`, `preco_unitario`, `desconto`, `subtotal` | FK `venda` → `Venda` (`itens`) e FK `produto` → `Produto` (`itens_venda`) | `CASCADE` em `venda` (remove os itens se a venda for apagada) e `PROTECT` em `produto` (preserva o histórico de vendas, devolvendo `409`). |
+
 ## Endpoints da API
 
 | Verbo | Rota | Descrição | Status de sucesso |
