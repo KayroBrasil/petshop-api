@@ -370,6 +370,20 @@ erDiagram
   "subtotal": "179.90"
 }
 ```
+**Resposta:**
+```json
+{
+  "id": 1,
+  "venda": 1,
+  "produto": 1,
+  "quantidade": 1,
+  "preco_unitario": "179.90",
+  "desconto": "0.00",
+  "subtotal": "179.90"
+}
+```
+**Print:**
+<img width="1362" height="492" alt="image" src="https://github.com/user-attachments/assets/068dbe39-4d1f-49b5-9441-9d20ea212cde" />
 
 ### `DELETE /api/fornecedores/1/` (409 Conflict)
 **Resposta:**
@@ -378,3 +392,5 @@ erDiagram
   "erro": "Não é possível excluir este fornecedor porque existem produtos vinculados a ele."
 }
 ```
+**Print:**
+<img width="1361" height="492" alt="image" src="https://github.com/user-attachments/assets/15d7e38e-ed14-4f04-a3d3-9bf189337330" />
