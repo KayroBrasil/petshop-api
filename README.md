@@ -116,10 +116,10 @@ erDiagram
 ## Prints do DBeaver
 
 ### Tabelas criadas no MySQL
-![Tabelas no DBeaver]
+<img width="458" height="563" alt="dbeaver_tabelas" src="https://github.com/user-attachments/assets/822c59ed-f012-4423-a91e-1154ca7d6f76" />
 
 ### Diagrama de relacionamentos (View Diagram)
-![Diagrama no DBeaver]
+<img width="855" height="603" alt="dbeaver_diagrama" src="https://github.com/user-attachments/assets/c8c498df-e9e7-446c-84a2-adc47494caa9" />
 
 ## Endpoints da API
 
@@ -151,7 +151,8 @@ erDiagram
   "categoria": "racao",
   "preco": "179.90",
   "estoque": 10,
-  "ativo": true
+  "ativo": true,
+  "fornecedor": 1
 }
 ```
 **Resposta:**
@@ -163,11 +164,12 @@ erDiagram
   "preco": "179.90",
   "estoque": 10,
   "ativo": true,
-  "criado_em": "2026-12-04T22:39:35.664261-03:00"
+  "fornecedor": 1,
+  "criado_em": "2026-12-14T21:50:51.509376-03:00"
 }
 ```
 **Print:**
-<img width="1360" height="492" alt="image" src="https://github.com/user-attachments/assets/40db02a0-498a-4666-93cb-955750406f7c" />
+<img width="1363" height="493" alt="image" src="https://github.com/user-attachments/assets/14e48236-8b93-40ea-b110-9f2ea69a15a0" />
 
 ### `GET /api/produtos/` (200 OK)
 **Resposta:**
@@ -180,12 +182,13 @@ erDiagram
     "preco": "179.90",
     "estoque": 10,
     "ativo": true,
-    "criado_em": "2026-12-04T22:39:35.664261-03:00"
+    "fornecedor": 1,
+    "criado_em": "2026-12-14T21:50:51.509376-03:00"
   }
 ]
 ```
 **Print:**
-<img width="1362" height="492" alt="image" src="https://github.com/user-attachments/assets/25da26c0-9003-4547-81d3-a1beed20676d" />
+<img width="1362" height="491" alt="image" src="https://github.com/user-attachments/assets/43da9065-06c6-4c8b-885f-57985e59104f" />
 
 ### `GET /api/produtos/1/` (200 OK)
 **Resposta:**
@@ -197,11 +200,12 @@ erDiagram
   "preco": "179.90",
   "estoque": 10,
   "ativo": true,
-  "criado_em": "2026-12-04T22:39:35.664261-03:00"
+  "fornecedor": 1,
+  "criado_em": "2026-12-14T21:50:51.509376-03:00"
 }
 ```
 **Print:**
-<img width="1363" height="496" alt="image" src="https://github.com/user-attachments/assets/976f8b59-7bc7-460b-82a3-d5cf6fc101e3" />
+<img width="1357" height="492" alt="image" src="https://github.com/user-attachments/assets/e90497e4-6a7e-4d2a-aa1c-b38804b83fbc" />
 
 ### `PUT /api/produtos/1/` (200 OK)
 **Requisição:**
@@ -223,11 +227,12 @@ erDiagram
   "preco": "189.90",
   "estoque": 8,
   "ativo": true,
-  "criado_em": "2026-12-04T22:39:35.664261-03:00"
+  "fornecedor": 1,
+  "criado_em": "2026-12-14T21:50:51.509376-03:00"
 }
 ```
 **Print:**
-<img width="1361" height="492" alt="image" src="https://github.com/user-attachments/assets/8fe2baaa-bf0b-4d6a-b82c-623d6f293588" />
+<img width="1362" height="491" alt="image" src="https://github.com/user-attachments/assets/4e6939a7-1988-4517-a979-f186ca3f25ba" />
 
 ### `PATCH /api/produtos/1/` (200 OK)
 **Requisição:**
@@ -245,11 +250,12 @@ erDiagram
   "preco": "169.90",
   "estoque": 8,
   "ativo": true,
-  "criado_em": "2026-12-04T22:39:35.664261-03:00"
+  "fornecedor": 1,
+  "criado_em": "2026-12-14T21:50:51.509376-03:00"
 }
 ```
 **Print:**
-<img width="1365" height="491" alt="image" src="https://github.com/user-attachments/assets/e2668758-2144-4aea-bfca-356c208e46dd" />
+<img width="1362" height="492" alt="image" src="https://github.com/user-attachments/assets/e729700e-9f8a-4efc-90ab-c1f907da2735" />
 
 ### `POST /api/produtos/1/vender/` (200 OK / 409 Conflict)
 **Requisição:**
@@ -267,11 +273,12 @@ erDiagram
   "preco": "169.90",
   "estoque": 6,
   "ativo": true,
-  "criado_em": "2026-12-04T22:39:35.664261-03:00"
+  "fornecedor": 1,
+  "criado_em": "2026-12-14T21:50:51.509376-03:00"
 }
 ```
 **Print:**
-<img width="1362" height="490" alt="image" src="https://github.com/user-attachments/assets/b54d9d11-25f1-4031-8fde-a3ffcae5dce9" />
+<img width="1362" height="491" alt="image" src="https://github.com/user-attachments/assets/c67feb89-1b7e-4df5-af19-6f4afd862a10" />
 **Resposta de estoque insuficiente (409 Conflict):**
 ```json
 {
@@ -279,7 +286,7 @@ erDiagram
 }
 ```
 **Print:**
-<img width="1358" height="492" alt="image" src="https://github.com/user-attachments/assets/4fab0c3b-cb3b-4183-970a-5a69902afb1b" />
+<img width="1356" height="491" alt="image" src="https://github.com/user-attachments/assets/0b6308d4-1e24-4322-8854-7a8984e2fb34" />
 
 ### `GET /api/produtos/resumo/` (200 OK)
 **Resposta:**
@@ -287,16 +294,22 @@ erDiagram
 {
   "total_produtos": 1,
   "produtos_ativos": 1,
-  "produtos_inativos": 0
+  "produtos_inativos": 0,
+  "por_categoria": [
+    {
+      "categoria": "racao",
+      "total": 1
+    }
+  ]
 }
 ```
 **Print:**
-<img width="1365" height="496" alt="image" src="https://github.com/user-attachments/assets/7c09927a-da5f-4e85-ba50-571e803ff6fa" />
+<img width="1361" height="492" alt="image" src="https://github.com/user-attachments/assets/cf161308-699a-4ca0-938f-631455b30e7f" />
 
 ### `DELETE /api/produtos/1/` (204 No Content)
 **Resposta:** corpo vazio com status 204.
 **Print:**
-<img width="1365" height="491" alt="image" src="https://github.com/user-attachments/assets/6ee17b20-e2a8-4b88-ab31-f4be85f23e4e" />
+<img width="1360" height="492" alt="image" src="https://github.com/user-attachments/assets/12a3f18f-fbae-4645-970f-8522690b2ffd" />
 
 ### `POST /api/fornecedores/` (201 Created)
 **Requisição:**
@@ -309,24 +322,17 @@ erDiagram
 }
 ```
 **Resposta:**
-
-**Print:**
-
-### `POST /api/produtos/` (201 Created)
-**Requisição:**
 ```json
 {
-  "nome": "Racao Golden 15kg",
-  "categoria": "racao",
-  "preco": "179.90",
-  "estoque": 10,
-  "ativo": true,
-  "fornecedor": 1
+  "id": 2,
+  "razao_social": "Distribuidora Pet Brasil Ltda",
+  "cnpj": "12345678000190",
+  "telefone": "86999990000",
+  "email": "contato@petbrasil.com.br"
 }
 ```
-**Resposta:**
-
 **Print:**
+<img width="1361" height="487" alt="image" src="https://github.com/user-attachments/assets/a5f08cc7-9396-4b0f-9a7b-d6e69295646f" />
 
 ### `POST /api/vendas/` (201 Created)
 **Requisição:**
@@ -339,8 +345,18 @@ erDiagram
 }
 ```
 **Resposta:**
-
+```json
+{
+  "id": 1,
+  "data_venda": "2026-12-14T21:46:01.601336-03:00",
+  "cliente_nome": "Maria Silva",
+  "forma_pagamento": "pix",
+  "valor_total": "179.90",
+  "status": "paga"
+}
+```
 **Print:**
+<img width="1365" height="491" alt="image" src="https://github.com/user-attachments/assets/608bd178-ba23-4e76-b6f8-f9da3c7a4da3" />
 
 ### `POST /api/itens-venda/` (201 Created)
 **Requisição:**
@@ -354,9 +370,6 @@ erDiagram
   "subtotal": "179.90"
 }
 ```
-**Resposta:**
-
-**Print:**
 
 ### `DELETE /api/fornecedores/1/` (409 Conflict)
 **Resposta:**
@@ -365,4 +378,3 @@ erDiagram
   "erro": "Não é possível excluir este fornecedor porque existem produtos vinculados a ele."
 }
 ```
-**Print:**
